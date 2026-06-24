@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BFHL Hierarchy Builder</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Chitkara Round 1</p>
+        <h1>BFHL Hierarchy Builder</h1>
+        <p class="subtitle">
+          Enter node edges like <strong>A-&gt;B</strong>. The app validates entries, removes duplicates,
+          detects cycles, builds trees, and calculates depth.
+        </p>
+      </div>
+      <div class="status-card">
+        <span class="dot"></span>
+        <span>Frontend ready</span>
+      </div>
+    </section>
+
+    <section class="panel">
+      <label for="apiBaseUrl">Backend API Base URL</label>
+      <input id="apiBaseUrl" type="url" placeholder="https://your-backend.onrender.com" />
+      <p class="help">Base URL only. Do not add <code>/bfhl</code>; the app adds it automatically.</p>
+    </section>
+
+    <section class="panel grid">
+      <div>
+        <label for="nodeInput">Node list</label>
+        <textarea id="nodeInput" rows="12" spellcheck="false">A->B, A->C, B->D, C->E, E->F,
+X->Y, Y->Z, Z->X,
+P->Q, Q->R,
+G->H, G->H, G->I,
+hello, 1->2, A-></textarea>
+        <div class="button-row">
+          <button id="submitBtn">Submit to /bfhl</button>
+          <button id="sampleBtn" class="secondary">Load sample</button>
+          <button id="clearBtn" class="ghost">Clear</button>
+        </div>
+        <p class="help">You can separate edges using commas, spaces, or new lines.</p>
+      </div>
+
+      <div>
+        <div class="result-header">
+          <h2>Response</h2>
+          <span id="responseBadge" class="badge">Waiting</span>
+        </div>
+        <div id="errorBox" class="error hidden"></div>
+        <div id="cards" class="cards"></div>
+        <pre id="jsonOutput" class="json-output">Submit to see response...</pre>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

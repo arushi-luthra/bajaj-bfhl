@@ -1,0 +1,19 @@
+{
+  "name": "chitkara-bfhl-api",
+  "version": "1.0.0",
+  "description": "REST API for Chitkara Full Stack Engineering Challenge Round 1",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node src/test.js"
+  },
+  "keywords": ["bfhl", "full-stack", "node", "express"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2"
+  }
+}
